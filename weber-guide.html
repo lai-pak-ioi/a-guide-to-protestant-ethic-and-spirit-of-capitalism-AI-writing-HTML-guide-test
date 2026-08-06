@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>《新教倫理與資本主義精神》導讀｜緒論・第一部分</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=JetBrains+Mono:wght@400;500;600&family=Noto+Serif+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   設計代幣 Design Tokens ——「帳本 / 印記」主題
+   靈感來自近代新教商人複式簿記帳本:淡牛皮紙、氧化銅綠裝幀、
+   火漆印記、燙金頁緣。此一意象直接呼應本書主題——
+   理性化的記帳倫理正是資本主義精神的具體展現。
+   ============================================================ */
+:root{
+  --paper:#F1EAD9;
+  --paper-deep:#E8DEC7;
+  --rule: rgba(60,45,20,0.09);
+  --ink:#1E2433;
+  --ink-soft:#4A4E5C;
+  --verdigris:#3E6B5D;
+  --verdigris-dim:#7C9A8E;
+  --oxblood:#8A2F2C;
+  --steel:#63697A;
+  --gilt:#A9822F;
+  --locked:#B7AE98;
+  --card-shadow: 0 1px 0 rgba(30,36,51,0.06), 0 8px 24px -16px rgba(30,36,51,0.35);
+  --radius: 3px;
+  --font-display:'Noto Serif TC', serif;
+  --font-body:'Noto Serif TC', serif;
+  --font-latin:'EB Garamond', serif;
+  --font-mono:'JetBrains Mono', monospace;
+}
+
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto;}
+  *{animation-duration:0.001ms !important; transition-duration:0.001ms !important;}
+}
+
+body{
+  margin:0;
+  background-color:var(--paper);
+  background-image: repeating-linear-gradient(to bottom, transparent 0 40px, var(--rule) 40px 41px);
+  color:var(--ink);
+  font-family:var(--font-body);
+  line-height:1.9;
+  font-size:16px;
+}
+
+a{color:var(--verdigris);}
+
+::selection{ background: rgba(62,107,93,0.22); }
+
+:focus-visible{
+  outline:2.5px solid var(--gilt);
+  outline-offset:3px;
+}
+
+img{max-width:100%;}
+
+/* ---------- 版面骨架 ---------- */
+.layout{
+  display:grid;
+  grid-template-columns: 84px minmax(0,1fr);
+  min-height:100vh;
+}
+.content-col{
+  max-width: 760px;
+  margin:0 auto;
+  padding: 4rem 1.75rem 6rem;
+}
+
+/* ---------- 側欄「帳脊」導覽 ---------- */
+.rail{
+  position: sticky; top:0; align-self:start;
+  height:100vh;
+  display:flex; flex-direction:column; align-items:center;
+  padding: 2.2rem 0;
+  border-right: 1px solid var(--rule);
+  background: linear-gradient(to right, rgba(62,107,93,0.05), transparent);
+}
+.rail-spine{
+  position:absolute; right:0; top:0; bottom:0; width:2px;
+  background: linear-gradient(to bottom, transparent, var(--verdigris-dim) 15%, var(--verdigris-dim) 85%, transparent);
+  opacity:0.5;
+}
+.rail-mark{
+  font-family:var(--font-mono);
+  font-size:0.62rem;
+  letter-spacing:0.14em;
+  color:var(--steel);
+  writing-mode:vertical-rl;
+  margin-bottom:1.6rem;
+}
+.rail-nav{ display:flex; flex-direction:column; gap:1.1rem; z-index:1; }
+.rail-link{
+  width:34px;height:34px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--font-mono); font-size:0.72rem; font-weight:600;
+  color:var(--verdigris-dim);
+  background:var(--paper);
+  border:1.5px solid var(--verdigris-dim);
+  text-decoration:none;
+  transition: all .18s ease;
+}
+.rail-link:hover, .rail-link.is-active{
+  color:var(--paper);
+  background:var(--verdigris);
+  border-color:var(--verdigris);
+}
+.rail-link.is-locked{
+  color:var(--locked); border-style:dashed; border-color:var(--locked);
+}
+
+@media (max-width: 860px){
+  .layout{ grid-template-columns: 1fr; }
+  .rail{
+    position:sticky; top:0; height:auto; width:100%;
+    flex-direction:row; padding:0.6rem 1rem; overflow-x:auto;
+    border-right:none; border-bottom:1px solid var(--rule);
+    background:var(--paper);
+    z-index:20;
+  }
+  .rail-spine{ display:none; }
+  .rail-mark{ writing-mode:horizontal-tb; margin:0 0.8rem 0 0; white-space:nowrap; }
+  .rail-nav{ flex-direction:row; gap:0.6rem; }
+  .content-col{ padding: 2.4rem 1.25rem 4rem; }
+}
+
+/* ---------- Hero ---------- */
+.hero{ margin-bottom:3.4rem; }
+.eyebrow{
+  font-family:var(--font-mono); font-size:0.72rem; letter-spacing:0.16em;
+  color:var(--steel); text-transform:uppercase; margin-bottom:0.9rem;
+}
+.hero h1{
+  font-family:var(--font-display); font-weight:900;
+  font-size:clamp(1.9rem, 4.4vw, 2.7rem);
+  line-height:1.35; margin:0 0 0.5rem;
+  color:var(--ink);
+}
+.hero .subtitle-de{
+  font-family:var(--font-latin); font-style:italic; font-size:1.15rem;
+  color:var(--verdigris); margin:0 0 1.1rem;
+}
+.hero .framing{
+  font-size:1.02rem; color:var(--ink-soft); max-width:56ch;
+  border-left:3px solid var(--gilt); padding-left:1rem;
+}
+.stamp-row{ display:flex; flex-wrap:wrap; gap:0.7rem; margin-top:1.6rem; }
+.stamp-badge{
+  font-family:var(--font-mono); font-size:0.7rem; letter-spacing:0.03em;
+  padding:0.4rem 0.75rem; border-radius:999px;
+  display:inline-flex; align-items:center; gap:0.4rem;
+}
+.stamp-badge.done{ background:var(--verdigris); color:var(--paper); }
+.stamp-badge.pending{ border:1.5px dashed var(--locked); color:var(--steel); }
+
+/* ---------- 正文排版 ---------- */
+h2.section-title{
+  font-family:var(--font-display); font-weight:700; font-size:1.5rem;
+  margin: 0 0 0.3rem;
+  padding-bottom:0.6rem; border-bottom:1px solid var(--rule);
+}
+.section-eyebrow{
+  font-family:var(--font-mono); font-size:0.68rem; letter-spacing:0.12em;
+  color:var(--verdigris); text-transform:uppercase; margin-bottom:0.4rem; display:block;
+}
+p{ margin:0 0 1.1rem; }
+section.block{ margin-bottom:3.6rem; }
+
+.marginal-note{
+  font-family:var(--font-mono); font-size:0.78rem; line-height:1.7;
+  color:var(--steel);
+  border-left:2px solid var(--gilt);
+  padding: 0.4rem 0 0.4rem 0.9rem;
+  margin: 1.4rem 0; max-width:52ch;
+}
+.marginal-note b{ color:var(--oxblood); font-weight:600; }
+
+/* ---------- 術語標記 ---------- */
+.term{
+  cursor:pointer;
+  border-bottom:1.5px dotted var(--verdigris);
+  color:var(--ink);
+  transition: color .15s ease, background .15s ease;
+  padding: 0 1px;
+}
+.term:hover, .term:focus-visible{
+  background: rgba(62,107,93,0.13);
+  color:var(--verdigris);
+}
+
+/* ---------- 論證鏈(簽名元件) ---------- */
+.chain-wrap{
+  background:var(--paper-deep);
+  border:1px solid var(--rule);
+  border-radius:var(--radius);
+  padding: 1.8rem 1.4rem 1.5rem;
+  box-shadow:var(--card-shadow);
+}
+.chain-track{
+  display:flex; gap:0; overflow-x:auto; padding: 0.6rem 0.2rem 1rem;
+  position:relative;
+}
+.chain-track::before{
+  content:"";
+  position:absolute; left:2rem; right:2rem; top:2.05rem; height:1px;
+  background: repeating-linear-gradient(to right, var(--verdigris-dim) 0 6px, transparent 6px 11px);
+  z-index:0;
+}
+.chain-node{
+  position:relative; z-index:1;
+  display:flex; flex-direction:column; align-items:center; gap:0.5rem;
+  min-width:104px; padding:0 0.4rem;
+  background:transparent; border:none; cursor:pointer; font-family:inherit;
+}
+.chain-node .stamp{
+  width:44px;height:44px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--font-mono); font-weight:700; font-size:0.8rem;
+  background:var(--paper-deep); color:var(--verdigris);
+  border:2px solid var(--verdigris);
+  transition: all .18s ease;
+}
+.chain-node .label{
+  font-size:0.72rem; text-align:center; color:var(--ink-soft); max-width:98px;
+}
+.chain-node .chtag{
+  font-family:var(--font-mono); font-size:0.6rem; color:var(--steel);
+}
+.chain-node.is-locked .stamp{
+  color:var(--locked); border:2px dashed var(--locked); background:transparent;
+}
+.chain-node.is-locked .label{ color:var(--locked); }
+.chain-node.is-active .stamp{
+  background:var(--verdigris); color:var(--paper);
+  box-shadow: 0 0 0 4px rgba(169,130,47,0.28);
+}
+.chain-detail{
+  margin-top:1rem; padding: 1.1rem 1.3rem;
+  background:var(--paper); border:1px solid var(--rule); border-radius:var(--radius);
+  min-height: 92px;
+}
+.chain-detail .cd-tag{
+  font-family:var(--font-mono); font-size:0.68rem; letter-spacing:0.06em;
+  color:var(--verdigris); text-transform:uppercase; margin-bottom:0.35rem; display:block;
+}
+.chain-detail.is-locked .cd-tag{ color:var(--locked); }
+.chain-detail p{ margin:0; font-size:0.94rem; color:var(--ink-soft); }
+
+/* ---------- 章節折頁卡 ---------- */
+.folio{
+  background:var(--paper-deep);
+  border:1px solid var(--rule);
+  border-top:3px solid var(--gilt);
+  border-radius:var(--radius);
+  padding: 2rem 1.9rem;
+  box-shadow:var(--card-shadow);
+}
+.folio-head{ margin-bottom:1.3rem; }
+.folio-num{
+  font-family:var(--font-mono); font-size:0.72rem; color:var(--steel);
+  letter-spacing:0.08em; margin-bottom:0.35rem;
+}
+.folio h3{
+  font-family:var(--font-display); font-size:1.42rem; font-weight:700;
+  margin:0 0 0.4rem;
+}
+.folio .abstract{
+  font-family:var(--font-latin); font-style:italic; color:var(--verdigris);
+  font-size:1rem; margin:0;
+}
+.folio-body{ margin-top:1.4rem; }
+
+/* ---------- 互動區塊(details/summary) ---------- */
+.interactive-box{
+  margin-top:1.8rem; background:var(--paper);
+  border:1px solid var(--rule); border-radius:var(--radius);
+  padding: 1.3rem 1.4rem 0.4rem;
+}
+.interactive-box > .ib-title{
+  font-family:var(--font-mono); font-size:0.72rem; letter-spacing:0.1em;
+  text-transform:uppercase; color:var(--oxblood); margin-bottom:0.9rem; display:block;
+}
+details.acc{
+  border-bottom:1px solid var(--rule);
+  padding: 0.2rem 0 0.9rem; margin-bottom:0.2rem;
+}
+details.acc summary{
+  cursor:pointer; list-style:none; font-weight:600; color:var(--ink);
+  display:flex; align-items:center; gap:0.6rem; padding:0.5rem 0;
+  font-size:0.98rem;
+}
+details.acc summary::-webkit-details-marker{ display:none; }
+details.acc summary::before{
+  content:"○"; color:var(--verdigris); font-size:0.85rem; flex-shrink:0;
+}
+details.acc[open] summary::before{ content:"●"; }
+details.acc .acc-body{ padding: 0.4rem 0 0.3rem 1.5rem; color:var(--ink-soft); font-size:0.94rem; }
+details.acc .acc-body p:last-child{ margin-bottom:0; }
+
+/* 示意圖表 */
+.bar-chart{ margin: 0.6rem 0 1rem; }
+.bar-row{ margin-bottom:0.9rem; }
+.bar-row .bar-label{ font-size:0.82rem; color:var(--ink-soft); margin-bottom:0.3rem; }
+.bar-track{ height:10px; background:var(--paper-deep); border-radius:999px; overflow:hidden; display:flex; }
+.bar-fill{ height:100%; }
+.bar-fill.protestant{ background:var(--verdigris); }
+.bar-fill.catholic{ background:var(--gilt); }
+.bar-legend{ display:flex; gap:1.2rem; font-size:0.76rem; color:var(--steel); margin-top:0.3rem; }
+.bar-legend span::before{ content:"■ "; }
+.bar-legend .lg-p::before{ color:var(--verdigris); }
+.bar-legend .lg-c::before{ color:var(--gilt); }
+.chart-caveat{
+  font-family:var(--font-mono); font-size:0.68rem; color:var(--steel);
+  margin-top:0.6rem;
+}
+
+/* 情境測驗 */
+.quiz-card{
+  border-bottom:1px solid var(--rule); padding: 1rem 0 1.2rem; margin-bottom:0.2rem;
+}
+.quiz-card:last-child{ border-bottom:none; }
+.quiz-text{ font-size:0.96rem; margin-bottom:0.7rem; }
+.quiz-actions{ display:flex; gap:0.6rem; flex-wrap:wrap; margin-bottom:0.5rem; }
+.quiz-btn{
+  font-family:var(--font-body); font-size:0.85rem;
+  padding:0.42rem 0.9rem; border-radius:999px; cursor:pointer;
+  border:1.5px solid var(--verdigris-dim); background:var(--paper);
+  color:var(--ink-soft); transition: all .15s ease;
+}
+.quiz-btn:hover{ border-color:var(--verdigris); color:var(--verdigris); }
+.quiz-btn.is-correct{ background:var(--verdigris); border-color:var(--verdigris); color:var(--paper); }
+.quiz-btn.is-wrong{ background:var(--oxblood); border-color:var(--oxblood); color:var(--paper); }
+.quiz-feedback{
+  font-size:0.88rem; color:var(--ink-soft); background:var(--paper-deep);
+  border-left:2px solid var(--verdigris); padding:0.6rem 0.8rem; margin:0;
+}
+.quiz-feedback[hidden]{ display:none; }
+
+/* ---------- 未結頁(佔位) ---------- */
+.unfinished{
+  border:1.5px dashed var(--locked); border-radius:var(--radius);
+  padding: 1.8rem 1.6rem; color:var(--steel);
+}
+.unfinished h3{
+  font-family:var(--font-display); color:var(--ink-soft); font-size:1.2rem; margin:0 0 0.6rem;
+}
+.unfinished ul{ margin:0.8rem 0 0; padding-left:1.3rem; font-size:0.92rem; }
+.unfinished li{ margin-bottom:0.4rem; }
+
+/* ---------- 頁尾 ---------- */
+footer{
+  margin-top:4rem; padding-top:1.6rem; border-top:1px solid var(--rule);
+  font-family:var(--font-mono); font-size:0.72rem; color:var(--steel); line-height:1.8;
+}
+
+/* ---------- 術語索引:浮動按鈕 + 側板 ---------- */
+.index-tab{
+  position:fixed; right:0; top:50%; transform:translateY(-50%);
+  writing-mode:vertical-rl; background:var(--verdigris); color:var(--paper);
+  font-family:var(--font-mono); font-size:0.78rem; letter-spacing:0.1em;
+  padding:1.1rem 0.5rem; border-radius:6px 0 0 6px; cursor:pointer;
+  border:none; box-shadow: -2px 0 10px rgba(30,36,51,0.25);
+  z-index:30;
+}
+.index-panel{
+  position:fixed; top:0; right:0; bottom:0; width:min(320px, 86vw);
+  background:var(--paper); border-left:1px solid var(--rule);
+  box-shadow:-12px 0 32px rgba(30,36,51,0.18);
+  transform:translateX(105%); transition: transform .28s ease;
+  z-index:40; padding:1.6rem 1.4rem; overflow-y:auto;
+}
+.index-panel.is-open{ transform:translateX(0); }
+.index-panel h4{
+  font-family:var(--font-display); font-size:1.05rem; margin:0 0 0.3rem;
+}
+.index-panel .idx-sub{ font-size:0.76rem; color:var(--steel); margin-bottom:1.2rem; font-family:var(--font-mono); }
+.idx-close{
+  position:absolute; top:1.2rem; right:1.2rem; background:none; border:none;
+  font-size:1.3rem; color:var(--steel); cursor:pointer; line-height:1;
+}
+.idx-group{ margin-bottom:1.3rem; }
+.idx-group-title{
+  font-family:var(--font-mono); font-size:0.68rem; letter-spacing:0.08em;
+  color:var(--verdigris); text-transform:uppercase; margin-bottom:0.5rem;
+}
+.idx-item{
+  display:block; width:100%; text-align:left; background:none; border:none;
+  font-family:var(--font-body); font-size:0.94rem; color:var(--ink);
+  padding:0.42rem 0; cursor:pointer; border-bottom:1px dotted var(--rule);
+}
+.idx-item:hover{ color:var(--verdigris); }
+.idx-empty{ font-size:0.82rem; color:var(--steel); font-style:italic; }
+
+/* ---------- 術語解釋 Modal ---------- */
+.modal-backdrop{
+  position:fixed; inset:0; background:rgba(30,36,51,0.45);
+  display:none; align-items:center; justify-content:center; padding:1.2rem;
+  z-index:50;
+}
+.modal-backdrop.is-open{ display:flex; }
+.modal-card{
+  background:var(--paper); max-width:440px; width:100%;
+  border-radius:var(--radius); border:1px solid var(--rule);
+  border-top:4px solid var(--oxblood);
+  padding: 1.8rem 1.7rem 1.6rem; position:relative;
+  box-shadow: 0 24px 60px rgba(0,0,0,0.28);
+}
+.modal-close{
+  position:absolute; top:1rem; right:1.1rem; background:none; border:none;
+  font-size:1.3rem; color:var(--steel); cursor:pointer; line-height:1;
+}
+.modal-term-zh{ font-family:var(--font-display); font-size:1.35rem; font-weight:700; margin:0 0 0.15rem; }
+.modal-term-orig{ font-family:var(--font-latin); font-style:italic; color:var(--verdigris); font-size:0.98rem; margin:0 0 1rem; }
+.modal-label{ font-family:var(--font-mono); font-size:0.66rem; letter-spacing:0.1em; color:var(--steel); text-transform:uppercase; display:block; margin:0.9rem 0 0.3rem; }
+.modal-text{ font-size:0.94rem; color:var(--ink-soft); margin:0; }
+
+@media (max-width:600px){
+  .index-tab{ display:none; }
+}
+</style>
+</head>
+<body>
+
+<div class="layout">
+  <!-- ============ 側欄「帳脊」導覽 ============ -->
+  <nav class="rail" aria-label="章節導覽">
+    <span class="rail-mark">CONTENTS · 目次</span>
+    <div class="rail-spine"></div>
+    <div class="rail-nav">
+      <a class="rail-link" href="#intro" data-sec="intro" title="緒論">緒</a>
+      <a class="rail-link" href="#chain" data-sec="chain" title="論證鏈總覽">鏈</a>
+      <a class="rail-link" href="#ch1" data-sec="ch1" title="第一章">一</a>
+      <a class="rail-link" href="#ch2" data-sec="ch2" title="第二章">二</a>
+      <a class="rail-link" href="#ch3" data-sec="ch3" title="第三章">三</a>
+      <a class="rail-link is-locked" href="#upcoming" data-sec="upcoming" title="第四、五章(即將收錄)">…</a>
+    </div>
+  </nav>
+
+  <!-- ============ 主要內容欄 ============ -->
+  <div class="content-col">
+
+    <!-- ---------- HERO ---------- -->
+    <header class="hero" id="top">
+      <p class="eyebrow">社會學經典導讀 · Max Weber, 1904–1905</p>
+      <h1>《新教倫理與資本主義精神》導讀</h1>
+      <p class="subtitle-de">Die protestantische Ethik und der Geist des Kapitalismus</p>
+      <p class="framing">一部關於信仰如何意外形塑現代經濟理性的思想史考察——本頁嘗試以論證鏈與術語索引,梳理韋伯層層推進的論證結構。</p>
+      <div class="stamp-row">
+        <span class="stamp-badge done">✓ 緒論・第一部分(第一至三章)已收錄</span>
+        <span class="stamp-badge pending">◌ 第二部分(第四、五章)與全書總論・即將收錄</span>
+      </div>
+    </header>
+
+    <!-- ---------- 緒論:時代背景與創作動機 ---------- -->
+    <section class="block" id="intro">
+      <span class="section-eyebrow">Prolegomena</span>
+      <h2 class="section-title">緒論:時代背景與創作動機</h2>
+
+      <p>十九世紀末至二十世紀初,德語學界對「資本主義如何興起」這一問題,大致由兩套主流敘事把持:一是以史學派經濟學(historische Schule)為代表、強調制度與物質條件演變的路徑;二是方興未艾的馬克思主義歷史唯物論,主張經濟基礎決定包括宗教在內的上層建築。在這兩套敘事中,宗教觀念大多被視為經濟變遷的附帶產物,而非獨立的歷史動力。</p>
+
+      <p>韋伯撰寫本書時任教於海德堡大學,並與宋巴特(Werner Sombart)、雅菲(Edgar Jaffé)共同主編《社會科學與社會政策文庫》(<span class="term" data-term="archiv" tabindex="0">Archiv für Sozialwissenschaft und Sozialpolitik</span>)。《新教倫理與資本主義精神》最初並非以專書形式問世,而是分兩篇長文,先後刊登於該刊1904年與1905年的卷期,其後才逐漸擴充定稿為今日通行的版本。</p>
+
+      <div class="marginal-note"><b>1897–1902 · 精神崩潰與復出</b><br>韋伯與其父爆發激烈衝突後,父親旋即去世;此後數年他陷入嚴重的精神崩潰,幾乎無法從事學術寫作。《新教倫理》正是他重新恢復學術產出後的第一部重要作品。</div>
+
+      <p>1904年,韋伯亦曾赴美參加聖路易世界博覽會(圣路易斯萬國博覽會)期間舉行的學術會議,並藉此機會實地觀察美國新教教派——如浸信會、貴格會——與商業生活之間的緊密關聯。這趟旅程所累積的經驗觀察,進一步強化了他對本書論旨的信心,也為他日後另一篇姊妹論文〈新教教派與資本主義精神〉埋下伏筆。</p>
+
+      <div class="marginal-note"><b>1904 · 聖路易之行</b><br>實地考察美國新教教派的組織方式與商業信用網絡,構成本書論證之外的重要經驗背景。</div>
+
+      <p>然而,韋伯的核心動機並非要以「唯心史觀」取代「唯物史觀」。他在全書末尾明確提醒讀者:本書所揭示的因果鏈,只是眾多可能的歷史動力之一,而非對資本主義起源的全稱式解釋。他真正想質疑的,是將宗教觀念一律化約為經濟利益之派生物的單一因果論——韋伯試圖證明,信仰體系本身足以構成一股獨立的歷史力量,與物質條件並行,甚至先於物質條件型塑人的行為傾向。</p>
+    </section>
+
+    <!-- ---------- 論證鏈(簽名互動元件) ---------- -->
+    <section class="block" id="chain">
+      <span class="section-eyebrow">The Ledger of Argument</span>
+      <h2 class="section-title">論證鏈總覽</h2>
+      <p style="margin-top:0.8rem;">韋伯的論證並非單一命題,而是一條環環相扣的因果鏈。以下以帳本印記的形式呈現全書骨架——點擊任一印記可展開該環節的簡述;已收錄章節以實心印記標示,尚待更新的環節則以虛線印記標示。</p>
+
+      <div class="chain-wrap">
+        <div class="chain-track" id="chainTrack" role="list">
+          <!-- nodes injected are static here -->
+        </div>
+        <div class="chain-detail" id="chainDetail">
+          <span class="cd-tag" id="chainDetailTag">A · 第一章</span>
+          <p id="chainDetailText">點擊上方任一印記,檢視該環節在韋伯論證中的位置與作用。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 第一章 ================= -->
+    <section class="block" id="ch1">
+      <div class="folio">
+        <div class="folio-head">
+          <div class="folio-num">卷一 · CHAPTER 01</div>
+          <h3>宗教歸屬與社會分層</h3>
+          <p class="abstract">A correlation in search of an explanation</p>
+        </div>
+        <div class="folio-body">
+          <p>韋伯開篇即引用德國(以巴登邦為代表)的職業統計資料,指出在資本所有者、企業經營者,以及較高技術與商業層級的雇員之中,新教徒——尤其具有虔信派或加爾文宗背景者——所占比例,持續高於其人口比例;而天主教徒則相對集中於傳統手工業與人文教育路線(如古典中學)。</p>
+
+          <p>對此,一種常見的還原論式解釋隨即浮現:「這只是因為歷史上較富裕的地區恰好較早接受宗教改革,新教不過是搭了既有經濟優勢的便車,而非其原因。」韋伯正面回應了這項質疑——他指出,即便在宗教改革之前經濟條件相近的同一地區內部,新教徒與天主教徒之間的職業分層差異依然存在,這使得單純以「區域財富先在條件」化約此一現象的說法難以成立。</p>
+
+          <p>但韋伯同時極為謹慎地劃清界線:他無意主張新教徒「天生」比天主教徒更貪婪或更精於算計——事實上,他觀察到的往往恰恰相反:虔誠的新教徒常對財富本身抱持高度警惕,而非直接的物質欲望。這正是全書要解開的悖論核心:一種對財富抱持戒慎、甚至敵意的宗教倫理,為何反而最有效地催生了理性化、可持續積累的資本主義經濟行為?</p>
+
+          <p>本章也悄然埋下方法論伏筆:韋伯所採用的分析工具是<span class="term" data-term="idealtyp" tabindex="0">理念型</span>(Idealtypus)——他無意主張每個具體案例都完全吻合某種宗教—經濟性格,而是構造一個邏輯純粹、具解釋力的分析模型,以此衡量不同個案偏離或趨近此模型的程度。</p>
+
+          <div class="interactive-box">
+            <span class="ib-title">互動 · 示意:現象、常見反駁與韋伯的回應</span>
+
+            <details class="acc" open>
+              <summary>① 現象:新教徒在資本與技術職業中的比例</summary>
+              <div class="acc-body">
+                <div class="bar-chart">
+                  <div class="bar-row">
+                    <div class="bar-label">資本所有者 / 企業經營者</div>
+                    <div class="bar-track">
+                      <div class="bar-fill protestant" style="width:68%"></div>
+                      <div class="bar-fill catholic" style="width:32%"></div>
+                    </div>
+                  </div>
+                  <div class="bar-row">
+                    <div class="bar-label">較高技術 / 商業層級雇員</div>
+                    <div class="bar-track">
+                      <div class="bar-fill protestant" style="width:63%"></div>
+                      <div class="bar-fill catholic" style="width:37%"></div>
+                    </div>
+                  </div>
+                  <div class="bar-row">
+                    <div class="bar-label">傳統人文教育路線(古典中學)</div>
+                    <div class="bar-track">
+                      <div class="bar-fill protestant" style="width:38%"></div>
+                      <div class="bar-fill catholic" style="width:62%"></div>
+                    </div>
+                  </div>
+                  <div class="bar-legend">
+                    <span class="lg-p">新教徒相對集中</span>
+                    <span class="lg-c">天主教徒相對集中</span>
+                  </div>
+                  <p class="chart-caveat">※ 示意圖,依韋伯所描述的趨勢方向繪製,非精確歷史統計數字。</p>
+                </div>
+              </div>
+            </details>
+
+            <details class="acc">
+              <summary>② 常見反駁:區域財富基礎論</summary>
+              <div class="acc-body">
+                <p>「新教地區之所以較為富裕,是因為這些地區在宗教改革之前便已較為發達;新教只是恰好在既有的經濟優勢地區站穩腳跟,而非造成該優勢的原因。」——若此說成立,則本書的探問便無從談起,現象本身只是歷史巧合。</p>
+              </div>
+            </details>
+
+            <details class="acc">
+              <summary>③ 韋伯的回應</summary>
+              <div class="acc-body">
+                <p>韋伯指出,即便控制同一地區、經濟條件相近的前提下,新教徒與天主教徒之間的職業分層差異依然存在;這意味著僅以「先在的區域財富條件」無法完全解釋此一現象,宗教倫理本身很可能參與了行為傾向的形塑——而這正是全書後續章節要具體論證的機制。</p>
+              </div>
+            </details>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 第二章 ================= -->
+    <section class="block" id="ch2">
+      <div class="folio">
+        <div class="folio-head">
+          <div class="folio-num">卷二 · CHAPTER 02</div>
+          <h3>資本主義精神</h3>
+          <p class="abstract">Defining the explanandum</p>
+        </div>
+        <div class="folio-body">
+          <p>在追問「因」之前,韋伯先仔細界定「果」:何謂<span class="term" data-term="kapitalismusgeist" tabindex="0">資本主義精神</span>?他首先排除一種粗糙的理解——這並非單純的貪婪逐利。韋伯認為,逐利衝動古已有之,遍佈各文明社會,並非近代西方所獨有;真正值得解釋的,是一種特定的倫理態度:把有條理、持續地追求利潤本身,當作一種應盡的責任與美德,並搭配誠信、守時、節制消費與審慎運用信用等具體行為準則。</p>
+
+          <p>韋伯以富蘭克林(Benjamin Franklin)寫給青年商人的處世格言作為典型例證——諸如提醒後輩珍惜時間、善用信用、維護個人信譽等訓誡。這些教誨表面上是實用的經商智慧,但骨子裡帶有近乎倫理義務的語氣:彷彿賺錢與資本積累本身就是一種應當追求的美德,而不僅僅是滿足生活所需的手段。</p>
+
+          <p>由此,韋伯提出全章的關鍵區分:<span class="term" data-term="traditionalismus" tabindex="0">傳統主義</span>經濟心態,對照理性化的資本主義精神。傳統主義心態下,人們工作是為了維持習慣的生活水準,一旦收入足以滿足既有需求,便沒有繼續增加勞動的內在動機。韋伯舉出一個廣為人知的例證:當僱主提高計件工資、意圖誘使傳統心態的工人多做工以賺取更多報酬時,部分工人的反應卻是縮短工時、減少總工作量,只求維持原本的週收入水準——對他們而言,「賺得更多」從來不是內在目標。</p>
+
+          <p>相對地,懷抱資本主義精神的人,即便已擁有遠超生活所需的財富,依然會持續、系統性地投入工作與再投資,彷彿營利本身就是目的,而非享樂的手段。韋伯特別強調:這種將營利活動本身道德化、義務化的態度,並非人類自利本性的自然延伸,而是一種必須經過教化、需要「對抗」而非「順應」傳統主義心態,才能在歷史上站穩腳跟的新倫理。</p>
+
+          <div class="interactive-box">
+            <span class="ib-title">互動 · 情境判斷:傳統主義,還是資本主義精神?</span>
+
+            <div class="quiz-card" data-answer="traditional">
+              <p class="quiz-text">一位工匠每日僅接足以維持溫飽與房租的訂單,一旦完成便提前收工,不再攬活。</p>
+              <div class="quiz-actions">
+                <button class="quiz-btn" data-choice="traditional">傳統主義</button>
+                <button class="quiz-btn" data-choice="capitalist">資本主義精神</button>
+              </div>
+              <p class="quiz-feedback" hidden></p>
+            </div>
+
+            <div class="quiz-card" data-answer="capitalist">
+              <p class="quiz-text">一位商人即便早已家財萬貫,仍每日清晨審視帳目與開支效率,並將大部分盈餘重新投入生意,而非用於享樂消費。</p>
+              <div class="quiz-actions">
+                <button class="quiz-btn" data-choice="traditional">傳統主義</button>
+                <button class="quiz-btn" data-choice="capitalist">資本主義精神</button>
+              </div>
+              <p class="quiz-feedback" hidden></p>
+            </div>
+
+            <div class="quiz-card" data-answer="traditional">
+              <p class="quiz-text">僱主提高計件工資後,工人選擇縮短工作天數,只求維持原有的週收入總額不變。</p>
+              <div class="quiz-actions">
+                <button class="quiz-btn" data-choice="traditional">傳統主義</button>
+                <button class="quiz-btn" data-choice="capitalist">資本主義精神</button>
+              </div>
+              <p class="quiz-feedback" hidden></p>
+            </div>
+
+            <div class="quiz-card" data-answer="capitalist">
+              <p class="quiz-text">一位年輕商人謹記「守時如金、信用如命」,即便生意清淡,仍堅持準時開店、如期還債。</p>
+              <div class="quiz-actions">
+                <button class="quiz-btn" data-choice="traditional">傳統主義</button>
+                <button class="quiz-btn" data-choice="capitalist">資本主義精神</button>
+              </div>
+              <p class="quiz-feedback" hidden></p>
+            </div>
+
+            <div class="quiz-card" data-answer="traditional">
+              <p class="quiz-text">地主僅收取足以維持莊園開銷與體面生活的地租,並不試圖擴大耕作規模或提高經營效率。</p>
+              <div class="quiz-actions">
+                <button class="quiz-btn" data-choice="traditional">傳統主義</button>
+                <button class="quiz-btn" data-choice="capitalist">資本主義精神</button>
+              </div>
+              <p class="quiz-feedback" hidden></p>
+            </div>
+
+            <div class="quiz-card" data-answer="capitalist">
+              <p class="quiz-text">企業主將擴大再生產、持續提升效率視為「該做的事」,即便個人生活方式依然簡樸克制、不事鋪張。</p>
+              <div class="quiz-actions">
+                <button class="quiz-btn" data-choice="traditional">傳統主義</button>
+                <button class="quiz-btn" data-choice="capitalist">資本主義精神</button>
+              </div>
+              <p class="quiz-feedback" hidden></p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 第三章 ================= -->
+    <section class="block" id="ch3">
+      <div class="folio">
+        <div class="folio-head">
+          <div class="folio-num">卷三 · CHAPTER 03</div>
+          <h3>路德的天職觀</h3>
+          <p class="abstract">A necessary but insufficient foundation</p>
+        </div>
+        <div class="folio-body">
+          <p><span class="term" data-term="beruf" tabindex="0">天職</span>(Beruf)一詞在多數歐洲語言中,原先並無直接對應的說法。韋伯特別指出,路德在翻譯《聖經》相關篇章(包括《便西拉智訓》等段落)時,首度賦予德文「Beruf」一種融合「世俗職業」與「上帝的召喚」的雙重意涵——這個翻譯選擇並非中性的語言學決定,而是路德神學立場的具體展現。</p>
+
+          <p>在中世紀天主教傳統中,真正具有宗教神聖性的生活方式,是修道院式的禁欲生活(被視為超越世俗、「超義務」的至高成就);世俗勞動本身並不特別具有宗教價值。路德的天職觀打破了這種二元劃分:每一個世俗崗位——無論是農夫、工匠或商人——只要忠誠履行,都是在回應上帝的召喚,具有與修道生活同等的宗教尊嚴。</p>
+
+          <p>然而,韋伯緊接著指出路德教義的侷限:路德本人的天職觀帶有濃厚的「安分守己」色彩——他傾向於認為,每個人應當安於上帝所安排的既有位置與身份,忠誠地做好本分即可,而非主動追求改變社會地位或不斷擴張經營規模。這種近乎宿命論的保守性格,使路德宗雖然賦予了世俗勞動神聖意義,卻尚未提供足以驅動系統性資本積累與持續事業擴張的內在動力。</p>
+
+          <p>因此,路德的貢獻在韋伯的論證鏈中扮演「必要但不充分」的角色:它移除了「世俗勞動缺乏宗教價值」這一文化障礙,卻尚未產生後續章節將要討論的、真正具有擴張性與系統性的入世禁欲倫理——那需要等到更為激進的加爾文宗預定論登場,才會被真正推動起來。</p>
+
+          <div class="interactive-box">
+            <span class="ib-title">互動 · 「天職」概念的演變時間軸</span>
+
+            <details class="acc" open>
+              <summary>中世紀天主教:神聖性專屬修道生活</summary>
+              <div class="acc-body">
+                <p>宗教上的至高成就,是脫離世俗、進入修道院的禁欲生活;世俗職業(農耕、手工、經商)被視為維持肉身生存所需,本身不具特別的宗教意義。</p>
+              </div>
+            </details>
+
+            <details class="acc">
+              <summary>宗教改革:路德引入「Beruf」</summary>
+              <div class="acc-body">
+                <p>路德在聖經翻譯中,以「Beruf」融合「職業」與「呼召」——世俗崗位第一次被賦予與修道生活同等的宗教尊嚴:忠誠履行本分,就是在回應神的召喚。</p>
+              </div>
+            </details>
+
+            <details class="acc">
+              <summary>侷限與伏筆:安分守己 vs 動態擴張</summary>
+              <div class="acc-body">
+                <p>路德傾向於要求信徒安於既有身份與位置,並不鼓勵主動變動或擴張——這使天職觀止步於「神聖化既有秩序」,尚不足以催生持續積累資本的動力。真正的推力,將來自下一部分即將討論的加爾文宗預定論。</p>
+              </div>
+            </details>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------- 未結頁(佔位) ---------- -->
+    <section class="block" id="upcoming">
+      <span class="section-eyebrow">Folio in Progress</span>
+      <h2 class="section-title" style="border-bottom:1px dashed var(--rule); color:var(--ink-soft);">第二部分與總論・即將收錄</h2>
+      <div class="unfinished">
+        <h3>本頁目前僅涵蓋緒論與第一部分(第一至三章)</h3>
+        <p>後續更新將依序補上:</p>
+        <ul>
+          <li>第四章:入世禁欲主義的宗教基礎——加爾文宗預定論、救恩焦慮與其他入世禁欲教派的比較</li>
+          <li>第五章:禁欲主義與資本主義精神——理性化經濟行為的形成,以及著名的「鐵籠」(stahlhartes Gehäuse)隱喻</li>
+          <li>全書總論:韋伯的方法論遺產(理念型、理解社會學、選擇性親和)、與馬克思historical materialism的對話,以及本書對社會學學科發展的深遠意義</li>
+        </ul>
+      </div>
+    </section>
+
+    <footer>
+      <p>本頁為《新教倫理與資本主義精神》之學習用導讀,內容為基於通行學界研究之原創整理與詮釋,並非任何譯本之逐字引用,僅供學習交流使用。</p>
+      <p>點擊文中標有虛線底線的詞語,或使用右側「術語索引」,可檢視相關概念之釋義與例子。</p>
+    </footer>
+
+  </div>
+</div>
+
+<!-- ============ 浮動術語索引 ============ -->
+<button class="index-tab" id="indexTab" aria-haspopup="dialog" aria-controls="indexPanel">術語索引 GLOSSARY</button>
+<aside class="index-panel" id="indexPanel" role="dialog" aria-label="術語索引" aria-hidden="true">
+  <button class="idx-close" id="indexClose" aria-label="關閉索引">×</button>
+  <h4>術語索引</h4>
+  <p class="idx-sub">點擊任一詞條,檢視釋義與例子</p>
+
+  <div class="idx-group">
+    <div class="idx-group-title">第一章</div>
+    <button class="idx-item" data-term="idealtyp">理念型 Idealtypus</button>
+  </div>
+  <div class="idx-group">
+    <div class="idx-group-title">第二章</div>
+    <button class="idx-item" data-term="kapitalismusgeist">資本主義精神 Geist des Kapitalismus</button>
+    <button class="idx-item" data-term="traditionalismus">傳統主義 Traditionalismus</button>
+  </div>
+  <div class="idx-group">
+    <div class="idx-group-title">第三章</div>
+    <button class="idx-item" data-term="beruf">天職 Beruf</button>
+  </div>
+  <div class="idx-group">
+    <div class="idx-group-title">第二部分(即將收錄)</div>
+    <p class="idx-empty">預定論、救恩焦慮、入世禁欲、鐵籠等詞條,將隨第四、五章一併加入。</p>
+  </div>
+</aside>
+
+<!-- ============ 術語解釋 Modal ============ -->
+<div class="modal-backdrop" id="modalBackdrop">
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTermZh">
+    <button class="modal-close" id="modalClose" aria-label="關閉">×</button>
+    <h5 class="modal-term-zh" id="modalTermZh">—</h5>
+    <p class="modal-term-orig" id="modalTermOrig">—</p>
+    <span class="modal-label">釋義</span>
+    <p class="modal-text" id="modalDef">—</p>
+    <span class="modal-label">例</span>
+    <p class="modal-text" id="modalEx">—</p>
+  </div>
+</div>
+
+<script>
+/* ============================================================
+   資料層
+   ============================================================ */
+const GLOSSARY = {
+  archiv: {
+    zh: '《社會科學與社會政策文庫》',
+    orig: 'Archiv für Sozialwissenschaft und Sozialpolitik',
+    def: '韋伯與宋巴特(Werner Sombart)、雅菲(Edgar Jaffé)共同主編的德語學術期刊,《新教倫理與資本主義精神》最初即以兩篇長文形式,分別發表於該刊1904年與1905年的卷期。',
+    ex: '本書後續章節提及的許多統計資料與方法論說明,最初都是為呼應該刊讀者群(以史學派經濟學者為主)而撰寫的。'
+  },
+  idealtyp: {
+    zh: '理念型',
+    orig: 'Idealtypus',
+    def: '韋伯方法論的核心工具之一:研究者依邏輯一致性,將經驗現象中反覆出現的特徵提煉為一個純粹化、極端化的分析模型,藉以衡量具體案例與此模型的偏離或趨近程度。理念型本身不主張任何具體案例會完全吻合,它是比較與衡量的參照座標,而非對現實的直接描述。',
+    ex: '「資本主義精神」本身就是一種理念型:現實中幾乎沒有人會完全符合富蘭克林式的處世格言,但這個模型能幫助我們判斷,某位商人的行為距離這種理性化、義務化的營利倫理有多近或多遠。'
+  },
+  kapitalismusgeist: {
+    zh: '資本主義精神',
+    orig: 'Geist des Kapitalismus',
+    def: '指一種將持續、有系統地追求利潤本身,視為應盡責任與美德的倫理態度,並伴隨誠信、守時、節制消費、審慎運用信用等具體行為規範。韋伯強調,這不同於古已有之、遍佈各文明的單純貪婪或逐利衝動。',
+    ex: '富蘭克林告誡青年商人要愛惜信用、善用時間,語氣近乎道德訓誡而非純粹的生意經——韋伯以此作為「資本主義精神」的典型例證。'
+  },
+  traditionalismus: {
+    zh: '傳統主義',
+    orig: 'Traditionalismus',
+    def: '一種以維持既有、習慣的生活水準為滿足點的經濟心態:一旦收入足以維持慣常生活所需,便不再有持續增加勞動或營利的內在動機。',
+    ex: '僱主提高計件工資試圖誘使工人多做工,結果部分工人反而選擇縮短工時,只求維持原有的週收入總額不變——這正是傳統主義心態的典型表現。'
+  },
+  beruf: {
+    zh: '天職',
+    orig: 'Beruf(德文,兼有「職業」與「呼召」雙重意涵)',
+    def: '路德在翻譯《聖經》相關篇章時,首度以「Beruf」融合「世俗職業」與「上帝的召喚」兩層意義,使世俗勞動獲得與修道生活同等的宗教尊嚴——忠誠履行世俗生活中的崗位,即是在回應神的召喚、履行宗教義務。',
+    ex: '一位忠於本分的鞋匠或農夫,在路德的天職觀下,其日常勞動本身即具有宗教意義,不再需要透過出家修道才能親近神聖。'
+  }
+};
+
+const CHAIN_NODES = [
+  { id:'a', label:'現象觀察', tag:'A · 第一章', status:'done',
+    text:'韋伯以德國職業統計為起點,提出新教徒在資本與技術職業中比例偏高的現象,並反駁「區域財富基礎論」的簡化解釋——這是全書要解開的經驗謎題。' },
+  { id:'b', label:'定義探索對象', tag:'B · 第二章', status:'done',
+    text:'在追問「因」之前,先界定「果」:資本主義精神並非單純貪婪,而是將營利本身道德化、義務化的理性倫理態度,並與「傳統主義」心態形成鮮明對照。' },
+  { id:'c', label:'天職鋪墊', tag:'C · 第三章', status:'done',
+    text:'路德透過「Beruf」一詞的翻譯,首度賦予世俗勞動宗教尊嚴,移除了「入世生活缺乏神聖性」的文化障礙——但其「安分守己」的保守性格,尚不足以驅動系統性積累。' },
+  { id:'d', label:'預定論', tag:'D · 第四章', status:'locked',
+    text:'加爾文宗的預定論主張救贖與否早已註定、個人無法透過善行改變——此一環節將在第四章詳細展開。' },
+  { id:'e', label:'救恩焦慮', tag:'E · 第四章', status:'locked',
+    text:'預定論引發信徒對自身是否為「選民」的深切焦慮,催生出以世俗成就作為救恩確證的心理需求——詳見第四章。' },
+  { id:'f', label:'入世禁欲', tag:'F · 第四章', status:'locked',
+    text:'焦慮驅動下,信徒發展出一套系統性的入世禁欲生活方式:勤勉工作、節制享樂、規律自省——詳見第四章。' },
+  { id:'g', label:'理性化經濟行為', tag:'G · 第五章', status:'locked',
+    text:'入世禁欲倫理具體轉化為經濟行為:持續記帳、剋制消費、將盈餘系統性地再投資——詳見第五章。' },
+  { id:'h', label:'精神成形', tag:'H · 第五章', status:'locked',
+    text:'理性化的經濟行為長期累積,最終形成第二章所定義的「資本主義精神」——此環節扣回B節的定義,說明其歷史生成機制,詳見第五章。' },
+  { id:'i', label:'鐵籠', tag:'I · 第五章', status:'locked',
+    text:'當資本主義精神脫離其宗教根源後,理性化的經濟秩序反而成為束縛現代人的機械式牢籠(stahlhartes Gehäuse)——全書著名的「鐵籠」隱喻,詳見第五章。' }
+];
+
+/* ============================================================
+   論證鏈渲染與互動
+   ============================================================ */
+const chainTrack = document.getElementById('chainTrack');
+const chainDetailTag = document.getElementById('chainDetailTag');
+const chainDetailText = document.getElementById('chainDetailText');
+const chainDetailBox = document.getElementById('chainDetail');
+
+CHAIN_NODES.forEach((node, idx) => {
+  const btn = document.createElement('button');
+  btn.className = 'chain-node' + (node.status === 'locked' ? ' is-locked' : '');
+  btn.setAttribute('role','listitem');
+  btn.setAttribute('aria-label', node.tag + ' ' + node.label);
+  btn.dataset.id = node.id;
+  btn.innerHTML =
+    '<span class="stamp">' + String.fromCharCode(65+idx) + '</span>' +
+    '<span class="label">' + node.label + '</span>' +
+    '<span class="chtag">' + node.tag + '</span>';
+  btn.addEventListener('click', () => selectNode(node.id));
+  chainTrack.appendChild(btn);
+});
+
+function selectNode(id){
+  const node = CHAIN_NODES.find(n => n.id === id);
+  if(!node) return;
+  chainTrack.querySelectorAll('.chain-node').forEach(el => {
+    el.classList.toggle('is-active', el.dataset.id === id);
+  });
+  chainDetailTag.textContent = node.tag;
+  chainDetailText.textContent = node.text;
+  chainDetailBox.classList.toggle('is-locked', node.status === 'locked');
+}
+selectNode('a');
+
+/* ============================================================
+   側欄 Scrollspy
+   ============================================================ */
+const railLinks = document.querySelectorAll('.rail-link');
+const sections = ['intro','chain','ch1','ch2','ch3','upcoming']
+  .map(id => document.getElementById(id)).filter(Boolean);
+
+if('IntersectionObserver' in window){
+  const spy = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        const id = entry.target.id;
+        railLinks.forEach(l => l.classList.toggle('is-active', l.dataset.sec === id));
+      }
+    });
+  }, { rootMargin: '-40% 0px -50% 0px', threshold: 0 });
+  sections.forEach(sec => spy.observe(sec));
+}
+
+/* ============================================================
+   術語 Modal
+   ============================================================ */
+const modalBackdrop = document.getElementById('modalBackdrop');
+const modalTermZh = document.getElementById('modalTermZh');
+const modalTermOrig = document.getElementById('modalTermOrig');
+const modalDef = document.getElementById('modalDef');
+const modalEx = document.getElementById('modalEx');
+const modalClose = document.getElementById('modalClose');
+
+function openTerm(key){
+  const entry = GLOSSARY[key];
+  if(!entry) return;
+  modalTermZh.textContent = entry.zh;
+  modalTermOrig.textContent = entry.orig;
+  modalDef.textContent = entry.def;
+  modalEx.textContent = entry.ex;
+  modalBackdrop.classList.add('is-open');
+  modalClose.focus();
+}
+function closeModal(){
+  modalBackdrop.classList.remove('is-open');
+}
+document.querySelectorAll('.term, .idx-item').forEach(el => {
+  el.addEventListener('click', () => openTerm(el.dataset.term));
+  el.addEventListener('keydown', (e) => {
+    if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); openTerm(el.dataset.term); }
+  });
+});
+modalClose.addEventListener('click', closeModal);
+modalBackdrop.addEventListener('click', (e) => { if(e.target === modalBackdrop) closeModal(); });
+document.addEventListener('keydown', (e) => {
+  if(e.key === 'Escape'){
+    closeModal();
+    closeIndex();
+  }
+});
+
+/* ============================================================
+   術語索引側板
+   ============================================================ */
+const indexTab = document.getElementById('indexTab');
+const indexPanel = document.getElementById('indexPanel');
+const indexClose = document.getElementById('indexClose');
+
+function openIndex(){
+  indexPanel.classList.add('is-open');
+  indexPanel.setAttribute('aria-hidden','false');
+}
+function closeIndex(){
+  indexPanel.classList.remove('is-open');
+  indexPanel.setAttribute('aria-hidden','true');
+}
+indexTab.addEventListener('click', openIndex);
+indexClose.addEventListener('click', closeIndex);
+
+/* ============================================================
+   情境測驗
+   ============================================================ */
+const QUIZ_EXPLAIN = {
+  traditional: '判定為「傳統主義」:行為動機止於維持既有、習慣的生活水準,一旦滿足便不再有持續擴張的內在動力。',
+  capitalist: '判定為「資本主義精神」:即便已無迫切需求,仍將營利、效率與信用本身視為應盡的責任,持續系統性地投入與再投資。'
+};
+
+document.querySelectorAll('.quiz-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const card = btn.closest('.quiz-card');
+    const answer = card.dataset.answer;
+    const choice = btn.dataset.choice;
+    const feedback = card.querySelector('.quiz-feedback');
+
+    card.querySelectorAll('.quiz-btn').forEach(b => {
+      b.classList.remove('is-correct','is-wrong');
+    });
+
+    if(choice === answer){
+      btn.classList.add('is-correct');
+    } else {
+      btn.classList.add('is-wrong');
+      const correctBtn = card.querySelector('[data-choice="'+answer+'"]');
+      if(correctBtn) correctBtn.classList.add('is-correct');
+    }
+    feedback.textContent = QUIZ_EXPLAIN[answer];
+    feedback.hidden = false;
+  });
+});
+</script>
+</body>
+</html>
